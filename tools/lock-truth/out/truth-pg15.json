@@ -1,0 +1,4850 @@
+{
+  "pgMajor": 15,
+  "serverVersion": "15.20",
+  "versionNum": 150020,
+  "generatedAt": "2026-12-10T06:10:59.888Z",
+  "results": [
+    {
+      "id": "add-column/volatile-default",
+      "file": "fixtures/migrations/add-column/01_unsafe_volatile_default.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD COLUMN public_id uuid DEFAULT gen_random_uuid()",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 33.0437080000047,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "add-column/bigserial",
+      "file": "fixtures/migrations/add-column/02_unsafe_bigserial.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD COLUMN seq bigserial",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 28.041292000001704,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_seq_seq",
+              "relkind": "S",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_seq_seq",
+              "relkind": "S",
+              "mode": "RowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_seq_seq",
+              "relkind": "S",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "add-column/identity",
+      "file": "fixtures/migrations/add-column/03_unsafe_identity.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD COLUMN ident bigint GENERATED ALWAYS AS IDENTITY",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 26.368333999998868,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_ident_seq",
+              "relkind": "S",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_ident_seq",
+              "relkind": "S",
+              "mode": "RowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_ident_seq",
+              "relkind": "S",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "add-column/generated-stored",
+      "file": "fixtures/migrations/add-column/04_unsafe_generated_stored.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD COLUMN amount_cents bigint GENERATED ALWAYS AS ((amount * 100)::bigint) STORED",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 25.53741699999955,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "add-column/nullable",
+      "file": "fixtures/migrations/add-column/05_safe_nullable.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ADD COLUMN coupon text",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.263916000003519,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "add-column/constant-default-not-null",
+      "file": "fixtures/migrations/add-column/06_safe_constant_default_not_null.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ADD COLUMN priority integer NOT NULL DEFAULT 0",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.4228750000038417,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "add-column/stable-default",
+      "file": "fixtures/migrations/add-column/07_safe_stable_default.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ADD COLUMN imported_at timestamptz DEFAULT now()",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.46004199999879347,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "add-column/volatile-default-split",
+      "file": "fixtures/migrations/add-column/08_safe_volatile_default_split.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ADD COLUMN public_id uuid",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.5774999999994179,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 2,
+          "sql": "ALTER TABLE orders ALTER COLUMN public_id SET DEFAULT gen_random_uuid()",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.3662499999991269,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 3,
+          "sql": "UPDATE orders SET public_id = gen_random_uuid()\nWHERE id IN (SELECT id FROM orders WHERE public_id IS NULL ORDER BY id LIMIT 5000)",
+          "nodeType": "UpdateStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 30.881000000001222,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "RowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "RowExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "RowExclusiveLock"
+          },
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 40002
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/int-to-bigint",
+      "file": "fixtures/migrations/alter-type/01_unsafe_int_to_bigint.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN id TYPE bigint",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 27.688333999998576,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_id_seq",
+              "relkind": "S",
+              "mode": "RowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_id_seq",
+              "relkind": "S",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/timestamp-to-date",
+      "file": "fixtures/migrations/alter-type/02_unsafe_timestamp_to_date.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN placed_at TYPE date",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 25.465125000002445,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/varchar-widen",
+      "file": "fixtures/migrations/alter-type/03_safe_varchar_widen.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ALTER COLUMN note TYPE varchar(100)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.6189999999987776,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/varchar-shrink",
+      "file": "fixtures/migrations/alter-type/04_unsafe_varchar_shrink.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN note TYPE varchar(20)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 24.127875000005588,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/varchar-to-text",
+      "file": "fixtures/migrations/alter-type/05_safe_varchar_to_text.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ALTER COLUMN note TYPE text",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.5970420000012382,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/numeric-widen",
+      "file": "fixtures/migrations/alter-type/06_safe_numeric_widen.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ALTER COLUMN discount TYPE numeric(12,2)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.3631249999962165,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/numeric-scale-change",
+      "file": "fixtures/migrations/alter-type/07_unsafe_numeric_scale_change.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN discount TYPE numeric(12,4)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 26.179125000002387,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/timestamp-to-timestamptz-utc",
+      "file": "fixtures/migrations/alter-type/08_depends_timestamp_to_timestamptz_utc.sql",
+      "expect": "depends",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN placed_at TYPE timestamptz",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 3.6466250000012224,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [
+            "orders_placed_at_idx"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/timestamp-to-timestamptz-non-utc",
+      "file": "fixtures/migrations/alter-type/09_unsafe_timestamp_to_timestamptz_non_utc.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN placed_at TYPE timestamptz",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 27.130709000004572,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/using-clause",
+      "file": "fixtures/migrations/alter-type/10_unsafe_using_clause.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN status TYPE text USING lower(status)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 25.435083000003942,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "alter-type/column-used-by-view",
+      "file": "fixtures/migrations/alter-type/11_unsafe_column_used_by_view.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN amount TYPE numeric(12,2)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": false,
+          "durationMs": 0.34320799999841256,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "error": {
+            "code": "0A000",
+            "message": "cannot alter type of a column used by a view or rule"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check/validated",
+      "file": "fixtures/migrations/check/01_unsafe_add_check.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD CONSTRAINT orders_amount_positive CHECK (amount > 0)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 1.4503750000003492,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "check/not-valid-validate",
+      "file": "fixtures/migrations/check/02_safe_not_valid_then_validate.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ADD CONSTRAINT orders_amount_positive CHECK (amount > 0) NOT VALID",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.5761659999989206,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 2,
+          "sql": "ALTER TABLE orders VALIDATE CONSTRAINT orders_amount_positive",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 1.5612499999988358,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "create-index/plain",
+      "file": "fixtures/migrations/create-index/01_unsafe_create_index.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "CREATE INDEX orders_user_id_idx ON orders (user_id)",
+          "nodeType": "IndexStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 3.7604579999970156,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_user_id_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "orders_user_id_idx"
+          ],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "create-index/unique",
+      "file": "fixtures/migrations/create-index/02_unsafe_create_unique_index.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "CREATE UNIQUE INDEX orders_number_uq ON orders (number)",
+          "nodeType": "IndexStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 9.59874999999738,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_number_uq",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "orders_number_uq"
+          ],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "create-index/concurrently",
+      "file": "fixtures/migrations/create-index/03_safe_concurrently.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "CREATE INDEX CONCURRENTLY orders_user_id_idx ON orders (user_id)",
+          "nodeType": "IndexStmt",
+          "method": "sampled",
+          "ok": true,
+          "durationMs": 8.993792000001122,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_user_id_idx",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "orders_user_id_idx"
+          ],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "waitEvents": []
+        }
+      ]
+    },
+    {
+      "id": "create-index/unique-concurrently",
+      "file": "fixtures/migrations/create-index/04_safe_unique_concurrently.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "CREATE UNIQUE INDEX CONCURRENTLY orders_number_uq ON orders (number)",
+          "nodeType": "IndexStmt",
+          "method": "sampled",
+          "ok": true,
+          "durationMs": 14.586207999993348,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_number_uq",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "orders_number_uq"
+          ],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "waitEvents": [
+            "Lock:virtualxid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "create-index/concurrently-in-transaction",
+      "file": "fixtures/migrations/create-index/05_unsafe_concurrently_in_transaction.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [],
+      "skipped": "analyzer-only fixture"
+    },
+    {
+      "id": "drop-rename/drop-column",
+      "file": "fixtures/migrations/drop-rename/01_unsafe_drop_column.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders DROP COLUMN note",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.40579199999774573,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [
+            "orders_note_idx"
+          ],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "drop-rename/rename-column",
+      "file": "fixtures/migrations/drop-rename/02_unsafe_rename_column.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders RENAME COLUMN note TO remark",
+          "nodeType": "RenameStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.21654200000193669,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "drop-rename/rename-table",
+      "file": "fixtures/migrations/drop-rename/03_unsafe_rename_table.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders RENAME TO purchases",
+          "nodeType": "RenameStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.2639999999955762,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "drop-rename/drop-table",
+      "file": "fixtures/migrations/drop-rename/04_unsafe_drop_table.sql",
+      "expect": "unsafe",
+      "table": "legacy_events",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "DROP TABLE legacy_events",
+          "nodeType": "DropStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.6820829999996931,
+          "locks": [
+            {
+              "relation": "legacy_events",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "legacy_events_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "legacy_events",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "legacy_events": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "legacy_events": "AccessExclusiveLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [
+            "legacy_events_pkey",
+            "legacy_events"
+          ],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "legacy_events": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "foreign-key/validated",
+      "file": "fixtures/migrations/foreign-key/01_unsafe_add_fk.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD CONSTRAINT orders_user_id_fk FOREIGN KEY (user_id) REFERENCES users (id)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 2.0767500000001746,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "RowShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "users",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareRowExclusiveLock",
+            "users": "ShareRowExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessShareLock",
+            "users": "AccessShareLock"
+          },
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders",
+            "users"
+          ],
+          "tuplesRead": {
+            "orders": 20000,
+            "users": 2002
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            },
+            "users": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "foreign-key/not-valid-validate",
+      "file": "fixtures/migrations/foreign-key/02_safe_not_valid_then_validate.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ADD CONSTRAINT orders_user_id_fk FOREIGN KEY (user_id) REFERENCES users (id) NOT VALID",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.5553750000035507,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "users",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareRowExclusiveLock",
+            "users": "ShareRowExclusiveLock"
+          },
+          "indexLocks": {
+            "users": "AccessShareLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            },
+            "users": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 2,
+          "sql": "ALTER TABLE orders VALIDATE CONSTRAINT orders_user_id_fk",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 2.5639589999991586,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "RowShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "users",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock",
+            "users": "RowShareLock"
+          },
+          "indexLocks": {
+            "orders": "AccessShareLock",
+            "users": "AccessShareLock"
+          },
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders",
+            "users"
+          ],
+          "tuplesRead": {
+            "orders": 20000,
+            "users": 2002
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            },
+            "users": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "foreign-key/create-table-with-fk",
+      "file": "fixtures/migrations/foreign-key/03_safe_create_table_with_fk.sql",
+      "expect": "safe",
+      "table": "users",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "CREATE TABLE payments (id bigint PRIMARY KEY, user_id bigint REFERENCES users (id))",
+          "nodeType": "CreateStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 1.5548750000016298,
+          "locks": [
+            {
+              "relation": "payments",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "payments",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "payments",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "payments",
+              "relkind": "r",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "payments_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "payments",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users",
+              "relkind": "r",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "users_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "users",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "payments": "AccessExclusiveLock",
+            "users": "ShareRowExclusiveLock"
+          },
+          "indexLocks": {
+            "users": "AccessShareLock"
+          },
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "payments_pkey"
+          ],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "users": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "index-maintenance/drop-index",
+      "file": "fixtures/migrations/index-maintenance/01_unsafe_drop_index.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "DROP INDEX orders_note_idx",
+          "nodeType": "DropStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.24175000000104774,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [
+            "orders_note_idx"
+          ],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "index-maintenance/drop-index-concurrently",
+      "file": "fixtures/migrations/index-maintenance/02_safe_drop_index_concurrently.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "DROP INDEX CONCURRENTLY orders_note_idx",
+          "nodeType": "DropStmt",
+          "method": "sampled",
+          "ok": true,
+          "durationMs": 154.31620800000383,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "ShareUpdateExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [
+            "orders_note_idx"
+          ],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "waitEvents": [
+            "Lock:virtualxid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "index-maintenance/reindex-index",
+      "file": "fixtures/migrations/index-maintenance/03_unsafe_reindex_index.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "REINDEX INDEX orders_note_idx",
+          "nodeType": "ReindexStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 8.575540999998339,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [
+            "orders_note_idx"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "index-maintenance/reindex-concurrently",
+      "file": "fixtures/migrations/index-maintenance/04_safe_reindex_concurrently.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "REINDEX INDEX CONCURRENTLY orders_note_idx",
+          "nodeType": "ReindexStmt",
+          "method": "sampled",
+          "ok": true,
+          "durationMs": 154.1792079999941,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "ShareUpdateExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [
+            "orders_note_idx"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "waitEvents": [
+            "Client:ClientRead",
+            "IO:WALSync",
+            "Lock:virtualxid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "index-maintenance/reindex-table",
+      "file": "fixtures/migrations/index-maintenance/05_unsafe_reindex_table.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "REINDEX TABLE orders",
+          "nodeType": "ReindexStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 16.91941699999734,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 80000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "lock-timeout/missing",
+      "file": "fixtures/migrations/lock-timeout/01_unsafe_no_lock_timeout.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD COLUMN coupon text",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.2664999999979045,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "lock-timeout/lock-held-through-backfill",
+      "file": "fixtures/migrations/lock-timeout/02_unsafe_lock_held_through_backfill.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [],
+      "skipped": "analyzer-only fixture"
+    },
+    {
+      "id": "misc/create-trigger",
+      "file": "fixtures/migrations/misc/01_unsafe_create_trigger.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "CREATE TRIGGER orders_touch BEFORE UPDATE ON orders FOR EACH ROW EXECUTE FUNCTION touch()",
+          "nodeType": "CreateTrigStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.38624999999592546,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareRowExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareRowExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "misc/refresh-matview",
+      "file": "fixtures/migrations/misc/02_unsafe_refresh_matview.sql",
+      "expect": "unsafe",
+      "table": "order_totals",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "REFRESH MATERIALIZED VIEW order_totals",
+          "nodeType": "RefreshMatViewStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 5.55654200000572,
+          "locks": [
+            {
+              "relation": "order_totals",
+              "relkind": "m",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals",
+              "relkind": "m",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals",
+              "relkind": "m",
+              "mode": "ExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals",
+              "relkind": "m",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals_user_id_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "order_totals",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "order_totals": "AccessExclusiveLock",
+            "orders": "AccessShareLock"
+          },
+          "indexLocks": {
+            "order_totals": "AccessExclusiveLock",
+            "orders": "AccessShareLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "order_totals"
+          ],
+          "indexesRebuilt": [
+            "order_totals_user_id_idx"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders",
+            "order_totals"
+          ],
+          "tuplesRead": {
+            "orders": 20000,
+            "order_totals": 2000
+          },
+          "probes": {
+            "order_totals": {
+              "readsBlocked": true,
+              "writesBlocked": null
+            },
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "misc/refresh-matview-concurrently",
+      "file": "fixtures/migrations/misc/03_safe_refresh_matview_concurrently.sql",
+      "expect": "safe",
+      "table": "order_totals",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "REFRESH MATERIALIZED VIEW CONCURRENTLY order_totals",
+          "nodeType": "RefreshMatViewStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 10.613790999996127,
+          "locks": [
+            {
+              "relation": "order_totals",
+              "relkind": "m",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals",
+              "relkind": "m",
+              "mode": "ExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals",
+              "relkind": "m",
+              "mode": "RowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals_user_id_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "order_totals",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "order_totals_user_id_idx",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "order_totals",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "order_totals": "ExclusiveLock",
+            "orders": "AccessShareLock"
+          },
+          "indexLocks": {
+            "order_totals": "RowExclusiveLock",
+            "orders": "AccessShareLock"
+          },
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders",
+            "order_totals"
+          ],
+          "tuplesRead": {
+            "orders": 20000,
+            "order_totals": 2000
+          },
+          "probes": {
+            "order_totals": {
+              "readsBlocked": false,
+              "writesBlocked": null
+            },
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "misc/enum-add-value",
+      "file": "fixtures/migrations/misc/04_safe_enum_add_value.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TYPE order_kind ADD VALUE 'phone'",
+          "nodeType": "AlterEnumStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.4115830000009737,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {},
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "misc/set-default",
+      "file": "fixtures/migrations/misc/05_safe_set_default.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ALTER COLUMN status SET DEFAULT 'new'",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.25991700000304263,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "misc/drop-not-null",
+      "file": "fixtures/migrations/misc/06_safe_drop_not_null.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ALTER COLUMN created_at DROP NOT NULL",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.19554100000095787,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "set-not-null/direct",
+      "file": "fixtures/migrations/set-not-null/01_unsafe_set_not_null.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN status SET NOT NULL",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 1.1989159999939147,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "set-not-null/via-check",
+      "file": "fixtures/migrations/set-not-null/02_safe_check_constraint.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE orders ADD CONSTRAINT orders_status_nn CHECK (status IS NOT NULL) NOT VALID",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.3374580000017886,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 2,
+          "sql": "ALTER TABLE orders VALIDATE CONSTRAINT orders_status_nn",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 1.0137499999982538,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 3,
+          "sql": "ALTER TABLE orders ALTER COLUMN status SET NOT NULL",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.28191700000024866,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 4,
+          "sql": "ALTER TABLE orders DROP CONSTRAINT orders_status_nn",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.5322910000031698,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "set-not-null/not-valid-pg18",
+      "file": "fixtures/migrations/set-not-null/03_safe_not_null_not_valid_pg18.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [],
+      "skipped": "needs PG 18+"
+    },
+    {
+      "id": "table-maintenance/vacuum-full",
+      "file": "fixtures/migrations/table-maintenance/01_unsafe_vacuum_full.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "VACUUM FULL orders",
+          "nodeType": "VacuumStmt",
+          "method": "sampled",
+          "ok": true,
+          "durationMs": 186.3645419999957,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": true
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "waitEvents": [
+            "IO:DataFileImmediateSync",
+            "IO:WALSync",
+            "Lock:relation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "table-maintenance/cluster",
+      "file": "fixtures/migrations/table-maintenance/02_unsafe_cluster.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "CLUSTER orders USING orders_created_at_idx",
+          "nodeType": "ClusterStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 27.096209000003,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "table-maintenance/set-unlogged",
+      "file": "fixtures/migrations/table-maintenance/03_unsafe_set_unlogged.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders SET UNLOGGED",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 21.743125000000873,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_id_seq",
+              "relkind": "S",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_id_seq",
+              "relkind": "S",
+              "mode": "RowExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "rewrite",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 100000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "table-maintenance/truncate",
+      "file": "fixtures/migrations/table-maintenance/04_unsafe_truncate.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "TRUNCATE orders",
+          "nodeType": "TruncateStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 4.037666999996873,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_created_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_note_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_placed_at_idx",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "effect": "new_file",
+          "rewritten": [
+            "orders"
+          ],
+          "indexesRebuilt": [
+            "orders_placed_at_idx",
+            "orders_note_idx",
+            "orders_created_at_idx",
+            "orders_pkey"
+          ],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "table-maintenance/set-fillfactor",
+      "file": "fixtures/migrations/table-maintenance/05_safe_set_fillfactor.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders SET (fillfactor = 90)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.2873749999998836,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "table-maintenance/set-statistics",
+      "file": "fixtures/migrations/table-maintenance/06_safe_set_statistics.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ALTER COLUMN status SET STATISTICS 500",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.26612500000192085,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "unique-pk/add-unique",
+      "file": "fixtures/migrations/unique-pk/01_unsafe_add_unique.sql",
+      "expect": "unsafe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE orders ADD CONSTRAINT orders_number_key UNIQUE (number)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 9.712374999995518,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_number_key",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "orders_number_key"
+          ],
+          "dropped": [],
+          "scanned": [
+            "orders"
+          ],
+          "tuplesRead": {
+            "orders": 20000
+          },
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "unique-pk/unique-using-index",
+      "file": "fixtures/migrations/unique-pk/02_safe_unique_using_index.sql",
+      "expect": "safe",
+      "table": "orders",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "CREATE UNIQUE INDEX CONCURRENTLY orders_number_uq ON orders (number)",
+          "nodeType": "IndexStmt",
+          "method": "sampled",
+          "ok": true,
+          "durationMs": 11.645125000002736,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_number_uq",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "orders_number_uq"
+          ],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "waitEvents": [
+            "IO:DataFileImmediateSync"
+          ]
+        },
+        {
+          "index": 1,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 2,
+          "sql": "ALTER TABLE orders ADD CONSTRAINT orders_number_key UNIQUE USING INDEX orders_number_uq",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.5526250000038999,
+          "locks": [
+            {
+              "relation": "orders",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_number_uq",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "orders_number_uq",
+              "relkind": "i",
+              "mode": "ShareUpdateExclusiveLock",
+              "table": "orders",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "orders": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "orders": "ShareUpdateExclusiveLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "orders": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "unique-pk/add-primary-key",
+      "file": "fixtures/migrations/unique-pk/03_unsafe_add_primary_key.sql",
+      "expect": "unsafe",
+      "table": "audit_log",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "ALTER TABLE audit_log ADD PRIMARY KEY (id)",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 3.2366670000046724,
+          "locks": [
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "ShareLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "audit_log_pkey",
+              "relkind": "i",
+              "mode": "AccessExclusiveLock",
+              "table": "audit_log",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "audit_log": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "audit_log_pkey"
+          ],
+          "dropped": [],
+          "scanned": [
+            "audit_log"
+          ],
+          "tuplesRead": {
+            "audit_log": 40000
+          },
+          "probes": {
+            "audit_log": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    },
+    {
+      "id": "unique-pk/primary-key-using-index",
+      "file": "fixtures/migrations/unique-pk/04_safe_primary_key_using_index.sql",
+      "expect": "safe",
+      "table": "audit_log",
+      "statements": [
+        {
+          "index": 0,
+          "sql": "SET lock_timeout = '2s'",
+          "nodeType": "VariableSetStmt",
+          "method": "session-setting",
+          "ok": true,
+          "durationMs": 0,
+          "locks": [],
+          "tableLocks": {},
+          "indexLocks": {},
+          "effect": null,
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": []
+        },
+        {
+          "index": 1,
+          "sql": "ALTER TABLE audit_log ADD CONSTRAINT audit_log_id_nn CHECK (id IS NOT NULL) NOT VALID",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.2987920000014128,
+          "locks": [
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "audit_log": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "audit_log": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 2,
+          "sql": "ALTER TABLE audit_log VALIDATE CONSTRAINT audit_log_id_nn",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 1.145875000001979,
+          "locks": [
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "audit_log": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "scan",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [
+            "audit_log"
+          ],
+          "tuplesRead": {
+            "audit_log": 20000
+          },
+          "probes": {
+            "audit_log": {
+              "readsBlocked": false,
+              "writesBlocked": false
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 3,
+          "sql": "ALTER TABLE audit_log ALTER COLUMN id SET NOT NULL",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.3211250000022119,
+          "locks": [
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "audit_log": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "audit_log": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 4,
+          "sql": "CREATE UNIQUE INDEX CONCURRENTLY audit_log_id_uq ON audit_log (id)",
+          "nodeType": "IndexStmt",
+          "method": "sampled",
+          "ok": true,
+          "durationMs": 14.44608299999527,
+          "locks": [
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "ShareUpdateExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "audit_log_id_uq",
+              "relkind": "i",
+              "mode": "RowExclusiveLock",
+              "table": "audit_log",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "audit_log": "ShareUpdateExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "index_build",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [
+            "audit_log_id_uq"
+          ],
+          "dropped": [],
+          "scanned": null,
+          "tuplesRead": null,
+          "probes": {},
+          "probeMismatch": [],
+          "waitEvents": [
+            "Client:ClientRead",
+            "IO:DataFileImmediateSync"
+          ]
+        },
+        {
+          "index": 5,
+          "sql": "ALTER TABLE audit_log ADD CONSTRAINT audit_log_pkey PRIMARY KEY USING INDEX audit_log_id_uq",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 1.6953749999956926,
+          "locks": [
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "audit_log_id_uq",
+              "relkind": "i",
+              "mode": "AccessShareLock",
+              "table": "audit_log",
+              "granted": true,
+              "waited": false
+            },
+            {
+              "relation": "audit_log_id_uq",
+              "relkind": "i",
+              "mode": "ShareUpdateExclusiveLock",
+              "table": "audit_log",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "audit_log": "AccessExclusiveLock"
+          },
+          "indexLocks": {
+            "audit_log": "ShareUpdateExclusiveLock"
+          },
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "audit_log": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        },
+        {
+          "index": 6,
+          "sql": "ALTER TABLE audit_log DROP CONSTRAINT audit_log_id_nn",
+          "nodeType": "AlterTableStmt",
+          "method": "transaction",
+          "ok": true,
+          "durationMs": 0.9007080000010319,
+          "locks": [
+            {
+              "relation": "audit_log",
+              "relkind": "r",
+              "mode": "AccessExclusiveLock",
+              "granted": true,
+              "waited": false
+            }
+          ],
+          "tableLocks": {
+            "audit_log": "AccessExclusiveLock"
+          },
+          "indexLocks": {},
+          "effect": "meta",
+          "rewritten": [],
+          "indexesRebuilt": [],
+          "indexesCreated": [],
+          "dropped": [],
+          "scanned": [],
+          "tuplesRead": {},
+          "probes": {
+            "audit_log": {
+              "readsBlocked": true,
+              "writesBlocked": true
+            }
+          },
+          "probeMismatch": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+-- id: check/not-valid-validate
+-- expect: safe
+-- table: orders
+-- description: Add NOT VALID (instant), then VALIDATE under SHARE UPDATE EXCLUSIVE.
+-- @migration
+SET lock_timeout = '2s';
+ALTER TABLE orders ADD CONSTRAINT orders_amount_positive CHECK (amount > 0) NOT VALID;
+ALTER TABLE orders VALIDATE CONSTRAINT orders_amount_positive;

@@ -1,0 +1,19 @@
+{
+  "name": "@pgsim/dryrun",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Run migrations against disposable Postgres and measure locks",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist"
+  }
+}

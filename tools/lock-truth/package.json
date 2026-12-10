@@ -1,0 +1,30 @@
+{
+  "name": "@pgsim/lock-truth",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Measure real lock/rewrite/scan behaviour per PostgreSQL version",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "truth": "tsx --conditions=source src/cli.ts",
+    "lock-queue-demo": "tsx --conditions=source src/lock-queue-demo.ts"
+  },
+  "dependencies": {
+    "@pgsim/core": "workspace:*",
+    "@pgsim/rules": "workspace:*",
+    "@testcontainers/postgresql": "^12.2.2",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
+}

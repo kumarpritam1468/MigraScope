@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      truth_versions:
+        description: "Comma-separated PostgreSQL majors for the lock truth harness"
+        default: "12,13,14,15,16,17,18,19"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+
+  integration:
+    runs-on: ubuntu-latest # has Docker, which Testcontainers needs
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:integration
+
+  # Re-measures lock behaviour and fails if it differs from the committed truth files.
+  truth:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm truth --pg "${{ inputs.truth_versions }}"
+      - name: Compare with committed SUMMARY.md
+        run: git diff --exit-code -I '^Versions:' -- tools/lock-truth/out/SUMMARY.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lock-truth
+          path: tools/lock-truth/out/

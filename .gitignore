@@ -1,0 +1,31 @@
+# Personal planning docs (local only)
+PLAN.md
+RUN_GUIDE.md
+KNOWLEDGE_BASE.md
+
+# Dependencies & builds
+node_modules/
+dist/
+.next/
+.turbo/
+coverage/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Truth harness raw scratch output (curated JSON in out/ IS committed)
+tools/lock-truth/out/*.tmp

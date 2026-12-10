@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 0,
+  "label": "small",
+  "collectedAt": "2026-12-07T10:00:00Z",
+  "sampleSeconds": 60,
+  "server": {
+    "versionNum": 170006,
+    "blockSize": 8192,
+    "sharedBuffers": "4GB",
+    "maintenanceWorkMem": "1GB",
+    "maxParallelMaintenanceWorkers": 2
+  },
+  "tables": [
+    {
+      "schema": "public",
+      "name": "orders",
+      "relSize": 14680064,
+      "totalSize": 24662506,
+      "indexesSize": 9982442,
+      "reltuples": 100000,
+      "nLiveTup": 100000,
+      "nDeadTup": 2000,
+      "writes": {
+        "insPerSec": 2.0,
+        "updPerSec": 5.0,
+        "delPerSec": 0.1
+      },
+      "indexes": [
+        {
+          "name": "orders_pkey",
+          "size": 2348810,
+          "columns": ["id"],
+          "unique": true,
+          "valid": true
+        },
+        {
+          "name": "orders_created_at_idx",
+          "size": 2348810,
+          "columns": ["created_at"],
+          "unique": false,
+          "valid": true
+        },
+        {
+          "name": "orders_note_idx",
+          "size": 2936012,
+          "columns": ["note"],
+          "unique": false,
+          "valid": true
+        },
+        {
+          "name": "orders_placed_at_idx",
+          "size": 2348810,
+          "columns": ["placed_at"],
+          "unique": false,
+          "valid": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "status",
+          "nullFrac": 0.0,
+          "avgWidth": 6
+        },
+        {
+          "name": "note",
+          "nullFrac": 0.4,
+          "avgWidth": 12
+        },
+        {
+          "name": "user_id",
+          "nullFrac": 0.0,
+          "avgWidth": 8
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "relSize": 1048576,
+      "totalSize": 1258291,
+      "indexesSize": 209715,
+      "reltuples": 10000,
+      "nLiveTup": 10000,
+      "nDeadTup": 200,
+      "writes": {
+        "insPerSec": 0.2,
+        "updPerSec": 0.5,
+        "delPerSec": 0.0
+      },
+      "indexes": [
+        {
+          "name": "users_pkey",
+          "size": 209715,
+          "columns": ["id"],
+          "unique": true,
+          "valid": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "email",
+          "nullFrac": 0.0,
+          "avgWidth": 24
+        }
+      ]
+    }
+  ]
+}

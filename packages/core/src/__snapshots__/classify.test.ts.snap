@@ -1,0 +1,1726 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/01_unsafe_volatile_default.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "public_id",
+        "defaultFunctions": [
+          "gen_random_uuid",
+        ],
+        "defaultVolatility": "volatile",
+        "hasDefault": true,
+        "kind": "add_column",
+        "name": "public_id",
+        "table": "orders",
+        "type": "uuid",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/02_unsafe_bigserial.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "seq",
+        "defaultFunctions": [
+          "nextval",
+        ],
+        "defaultVolatility": "volatile",
+        "hasDefault": true,
+        "kind": "add_column",
+        "name": "seq",
+        "notNull": true,
+        "serial": true,
+        "table": "orders",
+        "type": "bigint",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/03_unsafe_identity.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "ident",
+        "identity": "always",
+        "kind": "add_column",
+        "name": "ident",
+        "notNull": true,
+        "table": "orders",
+        "type": "bigint",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/04_unsafe_generated_stored.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "amount_cents",
+        "generated": "stored",
+        "kind": "add_column",
+        "name": "amount_cents",
+        "table": "orders",
+        "type": "bigint",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/05_safe_nullable.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "coupon",
+        "kind": "add_column",
+        "name": "coupon",
+        "table": "orders",
+        "type": "text",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/06_safe_constant_default_not_null.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "column": "priority",
+        "defaultVolatility": "immutable",
+        "hasDefault": true,
+        "kind": "add_column",
+        "name": "priority",
+        "notNull": true,
+        "table": "orders",
+        "type": "integer",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/07_safe_stable_default.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "column": "imported_at",
+        "defaultFunctions": [
+          "now",
+        ],
+        "defaultVolatility": "stable",
+        "hasDefault": true,
+        "kind": "add_column",
+        "name": "imported_at",
+        "table": "orders",
+        "type": "timestamptz",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/add-column/08_safe_volatile_default_split.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "public_id",
+        "kind": "add_column",
+        "name": "public_id",
+        "table": "orders",
+        "type": "uuid",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "column": "public_id",
+        "defaultFunctions": [
+          "gen_random_uuid",
+        ],
+        "defaultVolatility": "volatile",
+        "kind": "set_default",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#2 lock_timeout=2s",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "columns": [
+          "public_id",
+        ],
+        "hasWhere": true,
+        "kind": "update",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#3 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/01_unsafe_int_to_bigint.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "id",
+        "fromType": "integer",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "bigint",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/02_unsafe_timestamp_to_date.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "placed_at",
+        "fromType": "timestamp",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "date",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/03_safe_varchar_widen.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "note",
+        "fromType": "varchar(50)",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "varchar(100)",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/04_unsafe_varchar_shrink.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "note",
+        "fromType": "varchar(50)",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "varchar(20)",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/05_safe_varchar_to_text.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "note",
+        "fromType": "varchar(50)",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "text",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/06_safe_numeric_widen.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "discount",
+        "fromType": "numeric(10,2)",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "numeric(12,2)",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/07_unsafe_numeric_scale_change.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "discount",
+        "fromType": "numeric(10,2)",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "numeric(12,4)",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/08_depends_timestamp_to_timestamptz_utc.sql 1`] = `
+[
+  {
+    "line": 8,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "timezone",
+        "value": "UTC",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 10,
+    "operations": [
+      {
+        "column": "placed_at",
+        "fromType": "timestamp",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "timestamptz",
+      },
+    ],
+    "tx": "autocommit#1",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/09_unsafe_timestamp_to_timestamptz_non_utc.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "timezone",
+        "value": "Asia/Kolkata",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "column": "placed_at",
+        "fromType": "timestamp",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "timestamptz",
+      },
+    ],
+    "tx": "autocommit#1",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/10_unsafe_using_clause.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "status",
+        "fromType": "text",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "text",
+        "using": true,
+        "usingVolatility": "immutable",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/alter-type/11_unsafe_column_used_by_view.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "amount",
+        "dependentViews": [
+          "order_totals",
+        ],
+        "fromType": "numeric(10,2)",
+        "kind": "alter_column_type",
+        "table": "orders",
+        "toType": "numeric(12,2)",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/check/01_unsafe_add_check.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "add_constraint",
+        "name": "orders_amount_positive",
+        "table": "orders",
+        "type": "check",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/check/02_safe_not_valid_then_validate.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "add_constraint",
+        "name": "orders_amount_positive",
+        "notValid": true,
+        "table": "orders",
+        "type": "check",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "constraintType": "check",
+        "kind": "validate_constraint",
+        "name": "orders_amount_positive",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#2 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/create-index/01_unsafe_create_index.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "user_id",
+        ],
+        "kind": "create_index",
+        "method": "btree",
+        "name": "orders_user_id_idx",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/create-index/02_unsafe_create_unique_index.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "number",
+        ],
+        "kind": "create_index",
+        "method": "btree",
+        "name": "orders_number_uq",
+        "table": "orders",
+        "unique": true,
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/create-index/03_safe_concurrently.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "user_id",
+        ],
+        "concurrent": true,
+        "kind": "create_index",
+        "method": "btree",
+        "name": "orders_user_id_idx",
+        "table": "orders",
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/create-index/04_safe_unique_concurrently.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "number",
+        ],
+        "concurrent": true,
+        "kind": "create_index",
+        "method": "btree",
+        "name": "orders_number_uq",
+        "table": "orders",
+        "unique": true,
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/create-index/05_unsafe_concurrently_in_transaction.sql 1`] = `
+[
+  {
+    "line": 8,
+    "operations": [
+      {
+        "action": "begin",
+        "kind": "transaction",
+      },
+    ],
+    "tx": "explicit#0",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "columns": [
+          "user_id",
+        ],
+        "concurrent": true,
+        "kind": "create_index",
+        "method": "btree",
+        "name": "orders_user_id_idx",
+        "table": "orders",
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "explicit#0",
+  },
+  {
+    "line": 10,
+    "operations": [
+      {
+        "action": "commit",
+        "kind": "transaction",
+      },
+    ],
+    "tx": "explicit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/drop-rename/01_unsafe_drop_column.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "note",
+        "kind": "drop_column",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/drop-rename/02_unsafe_rename_column.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "from": "note",
+        "kind": "rename_column",
+        "table": "orders",
+        "to": "remark",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/drop-rename/03_unsafe_rename_table.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "rename_table",
+        "objectType": "table",
+        "table": "orders",
+        "to": "purchases",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/drop-rename/04_unsafe_drop_table.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          {
+            "constraints": [
+              {
+                "columns": [
+                  "id",
+                ],
+                "type": "pk",
+              },
+            ],
+            "name": "id",
+            "notNull": true,
+            "type": "bigint",
+          },
+          {
+            "name": "payload",
+            "type": "text",
+          },
+        ],
+        "kind": "create_table",
+        "persistence": "permanent",
+        "table": "legacy_events",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "fromSelect": true,
+        "kind": "insert",
+        "table": "legacy_events",
+      },
+    ],
+    "tx": "autocommit#1",
+  },
+  {
+    "line": 10,
+    "operations": [
+      {
+        "kind": "drop_table",
+        "tables": [
+          "legacy_events",
+        ],
+      },
+    ],
+    "tx": "autocommit#2",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/foreign-key/01_unsafe_add_fk.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "user_id",
+        ],
+        "kind": "add_constraint",
+        "name": "orders_user_id_fk",
+        "refColumns": [
+          "id",
+        ],
+        "refTable": "users",
+        "table": "orders",
+        "type": "fk",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/foreign-key/02_safe_not_valid_then_validate.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "user_id",
+        ],
+        "kind": "add_constraint",
+        "name": "orders_user_id_fk",
+        "notValid": true,
+        "refColumns": [
+          "id",
+        ],
+        "refTable": "users",
+        "table": "orders",
+        "type": "fk",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "constraintType": "fk",
+        "kind": "validate_constraint",
+        "name": "orders_user_id_fk",
+        "refTable": "users",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#2 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/foreign-key/03_safe_create_table_with_fk.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          {
+            "constraints": [
+              {
+                "columns": [
+                  "id",
+                ],
+                "type": "pk",
+              },
+            ],
+            "name": "id",
+            "notNull": true,
+            "type": "bigint",
+          },
+          {
+            "constraints": [
+              {
+                "columns": [
+                  "user_id",
+                ],
+                "refColumns": [
+                  "id",
+                ],
+                "refTable": "users",
+                "type": "fk",
+              },
+            ],
+            "name": "user_id",
+            "type": "bigint",
+          },
+        ],
+        "kind": "create_table",
+        "persistence": "permanent",
+        "referencedTables": [
+          "users",
+        ],
+        "table": "payments",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/index-maintenance/01_unsafe_drop_index.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "indexes": [
+          {
+            "index": "orders_note_idx",
+            "table": "public.orders",
+          },
+        ],
+        "kind": "drop_index",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/index-maintenance/02_safe_drop_index_concurrently.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "concurrent": true,
+        "indexes": [
+          {
+            "index": "orders_note_idx",
+            "table": "public.orders",
+          },
+        ],
+        "kind": "drop_index",
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/index-maintenance/03_unsafe_reindex_index.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "reindex",
+        "relation": "orders_note_idx",
+        "table": "public.orders",
+        "target": "index",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/index-maintenance/04_safe_reindex_concurrently.sql 1`] = `
+[
+  {
+    "line": 8,
+    "operations": [
+      {
+        "concurrent": true,
+        "kind": "reindex",
+        "relation": "orders_note_idx",
+        "table": "public.orders",
+        "target": "index",
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/index-maintenance/05_unsafe_reindex_table.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "reindex",
+        "relation": "orders",
+        "target": "table",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/lock-timeout/01_unsafe_no_lock_timeout.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "coupon",
+        "kind": "add_column",
+        "name": "coupon",
+        "table": "orders",
+        "type": "text",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/lock-timeout/02_unsafe_lock_held_through_backfill.sql 1`] = `
+[
+  {
+    "line": 8,
+    "operations": [
+      {
+        "action": "begin",
+        "kind": "transaction",
+      },
+    ],
+    "tx": "explicit#0",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "explicit#0",
+  },
+  {
+    "line": 10,
+    "operations": [
+      {
+        "column": "coupon",
+        "kind": "add_column",
+        "name": "coupon",
+        "table": "orders",
+        "type": "text",
+      },
+    ],
+    "tx": "explicit#0 lock_timeout=2s",
+  },
+  {
+    "line": 11,
+    "operations": [
+      {
+        "columns": [
+          "coupon",
+        ],
+        "kind": "update",
+        "table": "orders",
+      },
+    ],
+    "tx": "explicit#0 lock_timeout=2s",
+  },
+  {
+    "line": 12,
+    "operations": [
+      {
+        "action": "commit",
+        "kind": "transaction",
+      },
+    ],
+    "tx": "explicit#0 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/misc/01_unsafe_create_trigger.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "create_function",
+        "language": "plpgsql",
+        "name": "touch",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "events": [
+          "update",
+        ],
+        "forEachRow": true,
+        "function": "touch",
+        "kind": "create_trigger",
+        "name": "orders_touch",
+        "table": "orders",
+        "timing": "before",
+      },
+    ],
+    "tx": "autocommit#1",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/misc/02_unsafe_refresh_matview.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "refresh_materialized_view",
+        "view": "order_totals",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/misc/03_safe_refresh_matview_concurrently.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "concurrent": true,
+        "kind": "refresh_materialized_view",
+        "view": "order_totals",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/misc/04_safe_enum_add_value.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "add_value",
+        "kind": "alter_enum",
+        "type": "order_kind",
+        "value": "phone",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/misc/05_safe_set_default.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "status",
+        "defaultVolatility": "immutable",
+        "kind": "set_default",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/misc/06_safe_drop_not_null.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "created_at",
+        "kind": "drop_not_null",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/set-not-null/01_unsafe_set_not_null.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "column": "status",
+        "kind": "set_not_null",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/set-not-null/02_safe_check_constraint.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "kind": "add_constraint",
+        "name": "orders_status_nn",
+        "notValid": true,
+        "table": "orders",
+        "type": "check",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "constraintType": "check",
+        "kind": "validate_constraint",
+        "name": "orders_status_nn",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#2 lock_timeout=2s",
+  },
+  {
+    "line": 10,
+    "operations": [
+      {
+        "column": "status",
+        "kind": "set_not_null",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#3 lock_timeout=2s",
+  },
+  {
+    "line": 11,
+    "operations": [
+      {
+        "kind": "drop_constraint",
+        "name": "orders_status_nn",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#4 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/set-not-null/03_safe_not_null_not_valid_pg18.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "columns": [
+          "status",
+        ],
+        "kind": "add_constraint",
+        "name": "orders_status_not_null",
+        "notValid": true,
+        "table": "orders",
+        "type": "not_null",
+      },
+    ],
+    "tx": "autocommit#1 lock_timeout=2s",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "constraintType": "not_null",
+        "kind": "validate_constraint",
+        "name": "orders_status_not_null",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#2 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/table-maintenance/01_unsafe_vacuum_full.sql 1`] = `
+[
+  {
+    "line": 8,
+    "operations": [
+      {
+        "full": true,
+        "kind": "vacuum",
+        "tables": [
+          "orders",
+        ],
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/table-maintenance/02_unsafe_cluster.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "index": "orders_created_at_idx",
+        "kind": "cluster",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/table-maintenance/03_unsafe_set_unlogged.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "set_persistence",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/table-maintenance/04_unsafe_truncate.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "kind": "truncate",
+        "tables": [
+          "orders",
+        ],
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/table-maintenance/05_safe_set_fillfactor.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set_table_options",
+        "objectType": "table",
+        "options": [
+          "fillfactor",
+        ],
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/table-maintenance/06_safe_set_statistics.sql 1`] = `
+[
+  {
+    "line": 6,
+    "operations": [
+      {
+        "column": "status",
+        "kind": "set_column_statistics",
+        "table": "orders",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/unique-pk/01_unsafe_add_unique.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "number",
+        ],
+        "kind": "add_constraint",
+        "name": "orders_number_key",
+        "table": "orders",
+        "type": "unique",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/unique-pk/02_safe_unique_using_index.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          "number",
+        ],
+        "concurrent": true,
+        "kind": "create_index",
+        "method": "btree",
+        "name": "orders_number_uq",
+        "table": "orders",
+        "unique": true,
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#1",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "kind": "add_constraint",
+        "name": "orders_number_key",
+        "table": "orders",
+        "type": "unique",
+        "usingIndex": "orders_number_uq",
+      },
+    ],
+    "tx": "autocommit#2 lock_timeout=2s",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/unique-pk/03_unsafe_add_primary_key.sql 1`] = `
+[
+  {
+    "line": 7,
+    "operations": [
+      {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint",
+          },
+          {
+            "name": "msg",
+            "type": "text",
+          },
+        ],
+        "kind": "create_table",
+        "persistence": "permanent",
+        "table": "audit_log",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 8,
+    "operations": [
+      {
+        "fromSelect": true,
+        "kind": "insert",
+        "table": "audit_log",
+      },
+    ],
+    "tx": "autocommit#1",
+  },
+  {
+    "line": 10,
+    "operations": [
+      {
+        "columns": [
+          "id",
+        ],
+        "kind": "add_constraint",
+        "table": "audit_log",
+        "type": "pk",
+      },
+    ],
+    "tx": "autocommit#2",
+  },
+]
+`;
+
+exports[`classify: fixture corpus > fixtures/migrations/unique-pk/04_safe_primary_key_using_index.sql 1`] = `
+[
+  {
+    "line": 8,
+    "operations": [
+      {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint",
+          },
+          {
+            "name": "msg",
+            "type": "text",
+          },
+        ],
+        "kind": "create_table",
+        "persistence": "permanent",
+        "table": "audit_log",
+      },
+    ],
+    "tx": "autocommit#0",
+  },
+  {
+    "line": 9,
+    "operations": [
+      {
+        "fromSelect": true,
+        "kind": "insert",
+        "table": "audit_log",
+      },
+    ],
+    "tx": "autocommit#1",
+  },
+  {
+    "line": 11,
+    "operations": [
+      {
+        "action": "set",
+        "kind": "set",
+        "name": "lock_timeout",
+        "value": "2s",
+      },
+    ],
+    "tx": "autocommit#2",
+  },
+  {
+    "line": 12,
+    "operations": [
+      {
+        "kind": "add_constraint",
+        "name": "audit_log_id_nn",
+        "notValid": true,
+        "table": "audit_log",
+        "type": "check",
+      },
+    ],
+    "tx": "autocommit#3 lock_timeout=2s",
+  },
+  {
+    "line": 13,
+    "operations": [
+      {
+        "constraintType": "check",
+        "kind": "validate_constraint",
+        "name": "audit_log_id_nn",
+        "table": "audit_log",
+      },
+    ],
+    "tx": "autocommit#4 lock_timeout=2s",
+  },
+  {
+    "line": 14,
+    "operations": [
+      {
+        "column": "id",
+        "kind": "set_not_null",
+        "table": "audit_log",
+      },
+    ],
+    "tx": "autocommit#5 lock_timeout=2s",
+  },
+  {
+    "line": 15,
+    "operations": [
+      {
+        "columns": [
+          "id",
+        ],
+        "concurrent": true,
+        "kind": "create_index",
+        "method": "btree",
+        "name": "audit_log_id_uq",
+        "table": "audit_log",
+        "unique": true,
+      },
+    ],
+    "requiresAutocommit": true,
+    "tx": "autocommit#6 lock_timeout=2s",
+  },
+  {
+    "line": 16,
+    "operations": [
+      {
+        "kind": "add_constraint",
+        "name": "audit_log_pkey",
+        "table": "audit_log",
+        "type": "pk",
+        "usingIndex": "audit_log_id_uq",
+      },
+    ],
+    "tx": "autocommit#7 lock_timeout=2s",
+  },
+  {
+    "line": 17,
+    "operations": [
+      {
+        "kind": "drop_constraint",
+        "name": "audit_log_id_nn",
+        "table": "audit_log",
+      },
+    ],
+    "tx": "autocommit#8 lock_timeout=2s",
+  },
+]
+`;

@@ -1,0 +1,19 @@
+{
+  "name": "@pgsim/github-app",
+  "version": "0.0.0",
+  "private": true,
+  "description": "GitHub App backend (NestJS)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf dist"
+  }
+}
